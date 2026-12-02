@@ -277,12 +277,12 @@ function module(i){
       const k=+b.dataset.k, j=+b.dataset.j, q=m.quiz[k], box=b.parentElement;
       box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
       box.querySelectorAll(".opt")[q.a].classList.add("right");
-      if(j!==q.a) b.classList.add("wrong"); else { right++; award(`q${i}-${k}`,10); }
+      if(j!==q.a) b.classList.add("wrong"); else { right++; award(`q${i}-${k}`,15); }
       box.querySelector(".fb").textContent=(j===q.a?"¡Correcto! +10 puntos. ":"Incorrecto. ")+q.e;
       if(++answered < total) return;
       if(right === total){                       // todo bien: el módulo se completa solo
         const first = !S.got[`m${i}`];
-        S.done[i] = true; award(`m${i}`,20); save();
+        S.done[i] = true; award(`m${i}`,25); save();
         setRes(`🎉 <b>¡Módulo completado!</b>${first?" +20 puntos.":""} <button type="button" data-view="course">Volver al curso</button>${MODULES.every((_,x)=>S.done[x])?`<br>🏆 <b>¡Terminaste todo el curso!</b> <button class="primary" type="button" data-view="certall">Certificado de Java Básico</button>`:""}`);
       } else {
         setRes(`Acertaste ${right} de ${total}. Para completar el módulo necesitas todas correctas. <button id="retry" class="primary" type="button">Reintentar cuestionario</button>`);
