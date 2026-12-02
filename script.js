@@ -98,7 +98,7 @@ const BADGES = [
  ["Primer paso",s=>Object.keys(s.done).length>=1],
  ["Mitad del curso",s=>Object.keys(s.done).length>=3],
  ["Curso completo",s=>Object.keys(s.done).length===MODULES.length],
- ["100 puntos",s=>s.pts>=100]
+ ["15 puntos",s=>s.pts>=15]
 ];
 
 /* ===== Cuentas y guardado (localStorage) ===== */
